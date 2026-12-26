@@ -1,103 +1,255 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Hostel Assistant</title>
+<title>Hostel Assistant 1.0</title>
 <style>
-:root{--bg:#0b1220;--panel:#141f30;--panel2:#1b293d;--text:#edf3fb;--muted:#9aabc0;--green:#25c58a;--line:#2a3a50;--yellow:#f4c76b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 18px 16px;background:linear-gradient(145deg,#14243a,#0d1727);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#174b43;display:grid;place-items:center;font-size:22px}
-h1{font-size:19px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.status{margin-top:15px;padding:9px 12px;border:1px solid #69552b;background:#302918;color:#f6d78e;border-radius:10px;font-size:12px;display:flex;align-items:center;gap:8px}
-main{padding:17px 15px 100px;max-width:760px;margin:auto}.section-title{font-size:14px;color:#cbd7e6;margin:22px 2px 11px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}
-.rule{display:flex;align-items:center;gap:11px;margin-bottom:10px}.rule-icon{width:39px;height:39px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:#79e1bd}
-.rule-main{flex:1;min-width:0}.rule-main b{display:block}.rule-main small{color:var(--muted);font-size:12px}
-.switch{appearance:none;width:42px;height:24px;border-radius:20px;background:#425168;position:relative;flex-shrink:0;cursor:pointer}
-.switch:checked{background:#159b70}.switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.15s}.switch:checked:before{left:21px}
-button{border:0;border-radius:10px;background:var(--green);color:#06251b;font-weight:750;padding:11px 14px;font-size:14px;cursor:pointer}
-button.secondary{background:#26364c;color:var(--text);border:1px solid var(--line)}
-button.full{width:100%;margin-top:10px}.rule-actions{display:flex;gap:8px;margin-top:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101a29;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:4}
-nav button{background:transparent;color:var(--muted);padding:8px 12px;font-size:12px}nav button.active{color:#71e0b8}
-.view{display:none}.view.active{display:block}
-label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}
-input,textarea{width:100%;background:#0d1726;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px system-ui}
-textarea{min-height:150px;resize:vertical;line-height:1.5}
-.preview{white-space:pre-wrap;background:#0d1726;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.5;color:#e1ecf8}
-.muted{color:var(--muted);font-size:12px;line-height:1.5}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:var(--muted);font-size:11px}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-@media(min-width:600px){main{padding-top:24px}.grid{grid-template-columns:repeat(4,1fr)}}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:22px;background:#172438;border-bottom:1px solid #29394d}
+header h1{margin:0;font-size:23px}
+header p{color:#94a3b8;margin:7px 0 0;font-size:13px}
+nav{display:flex;overflow-x:auto;gap:8px;padding:12px;background:#172438}
+nav button{background:#26364b;color:white;border:0;padding:12px;border-radius:9px;white-space:nowrap}
+nav button.active{background:#0d9488}
+main{padding:16px;max-width:850px;margin:auto}
+section{display:none}
+section.active{display:block}
+h2{font-size:20px}
+.card{background:#1c2a3d;border:1px solid #304158;padding:17px;border-radius:13px;margin:12px 0}
+.stat{font-size:25px;font-weight:bold;color:#2dd4bf;margin-top:8px}
+label{display:block;margin:12px 0 6px;color:#cbd5e1;font-size:13px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #40516a;border-radius:8px;background:#101c2d;color:white;font-size:15px}
+.action{background:#0d9488;color:white;border:0;padding:13px 17px;border-radius:8px;margin-top:12px;width:100%;font-size:15px}
+.secondary{background:#334155}
+.item{padding:12px;border-bottom:1px solid #35445a}
+.small{font-size:12px;color:#94a3b8}
+.chat{height:300px;overflow:auto;background:#101c2d;border-radius:10px;padding:12px}
+.message{padding:10px;margin:8px 0;border-radius:10px;background:#26364b;max-width:90%;white-space:pre-wrap}
+.mine{background:#0d655e;margin-left:auto}
+.delete{background:#7f2935;color:white;border:0;padding:6px 10px;border-radius:6px}
+footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
- <div class="brand"><div class="logo">🏨</div><div><h1>Hostel Assistant</h1><p>Hostel Center Budva · Yönetim paneli</p></div></div>
- <div class="status">● DEMO MODU — WhatsApp henüz bağlı değil</div>
+<h1>🏨 Hostel Assistant</h1>
+<p>Hostel Center Budva · Yönetim Paneli 1.0</p>
 </header>
-<main>
- <section id="dashboard" class="view active">
-  <div class="section-title">Genel görünüm</div>
-  <div class="grid">
-   <div class="stat"><small>Otomasyon kuralı</small><strong id="activeCount">4</strong></div>
-   <div class="stat"><small>Otomatik yanıt</small><strong>0</strong></div>
-   <div class="stat"><small>WhatsApp bağlantısı</small><strong style="font-size:17px;color:var(--yellow)">Demo</strong></div>
-   <div class="stat"><small>Çalışma modu</small><strong style="font-size:17px">Yerel</strong></div>
-  </div>
-  <div class="section-title">Otomasyon kuralları</div>
-  <div id="ruleList"></div>
-  <p class="muted">Bu sürüm mesaj şablonlarını telefonunda saklar ve önizler. Henüz WhatsApp mesajı almaz veya göndermez.</p>
- </section>
- <section id="rules" class="view">
-  <div class="section-title">Mesaj kurallarını düzenle</div>
-  <div id="editList"></div>
- </section>
- <section id="history" class="view">
-  <div class="section-title">Mesaj geçmişi</div>
-  <div class="card"><b>Henüz mesaj yok</b><p class="muted">WhatsApp Cloud API bağlandığında gerçek gelen ve giden mesajlar burada görünecek.</p></div>
- </section>
- <section id="settings" class="view">
-  <div class="section-title">Ayarlar</div>
-  <div class="card">
-   <div class="item"><b>İşletme</b><p class="muted">Hostel Center Budva</p></div>
-   <div class="item"><b>WhatsApp durumu</b><p class="muted">Bağlı değil · Demo</p></div>
-   <div class="item"><b>Veri saklama</b><p class="muted">Şablonlar bu tarayıcının yerel hafızasında tutulur.</p></div>
-   <button class="secondary full" onclick="resetData()">Şablonları varsayılana döndür</button>
-  </div>
- </section>
-</main>
+
 <nav>
- <button class="active" data-view="dashboard">⌂<br>Panel</button>
- <button data-view="rules">☷<br>Kurallar</button>
- <button data-view="history">◷<br>Mesajlar</button>
- <button data-view="settings">⚙<br>Ayarlar</button>
+<button class="active" onclick="show('home',this)">Ana Panel</button>
+<button onclick="show('assistant',this)">AI Resepsiyonist</button>
+<button onclick="show('bookings',this)">Rezervasyonlar</button>
+<button onclick="show('finance',this)">Finans</button>
+<button onclick="show('tasks',this)">Görevler</button>
 </nav>
+
+<main>
+
+<section id="home" class="active">
+<h2>Hoş geldin 👋</h2>
+<div class="card">🏨 <b>Hostel Center Budva</b><p class="small">Yönetim merkezi</p></div>
+<div class="card">📅 Toplam Rezervasyon<div class="stat" id="totalBookings">0</div></div>
+<div class="card">💰 Toplam Gelir<div class="stat" id="totalIncome">€0</div></div>
+<div class="card">💸 Toplam Gider<div class="stat" id="totalExpense">€0</div></div>
+<div class="card">📊 Net Bakiye<div class="stat" id="balance">€0</div></div>
+<div class="card">
+<b>Hızlı Bilgi</b>
+<p>Konum: Budva, Karadağ</p>
+<p>Giriş: 13:00</p>
+<p>Çıkış: 10:00–11:00</p>
+<p>Standart yatak fiyatı: €20</p>
+</div>
+</section>
+
+<section id="assistant">
+<h2>🤖 AI Resepsiyonist</h2>
+<div class="card">
+<p>Misafir mesajlarını İngilizce yazabilir, yanıt önerilerini hazırlayabilirsin.</p>
+<div class="chat" id="chat">
+<div class="message">Hello! Welcome to Hostel Center Budva. How can I help you?</div>
+</div>
+<label>Misafir mesajı</label>
+<textarea id="guestMessage" rows="3" placeholder="Hi, what time is check-in?"></textarea>
+<button class="action" onclick="reply()">Yanıt oluştur</button>
+<p class="small">Bu ilk sürümde hazır cevap sistemi kullanılır. Gerçek AI bağlantısı sonraki aşamada eklenecek.</p>
+</div>
+</section>
+
+<section id="bookings">
+<h2>📅 Rezervasyon Yönetimi</h2>
+<div class="card">
+<label>Misafir adı</label>
+<input id="guestName" placeholder="Guest name">
+<label>Giriş tarihi</label>
+<input id="checkin" type="date">
+<label>Çıkış tarihi</label>
+<input id="checkout" type="date">
+<label>Kişi sayısı</label>
+<input id="guests" type="number" min="1" value="1">
+<label>Toplam ücret (€)</label>
+<input id="bookingPrice" type="number" min="0" placeholder="40">
+<button class="action" onclick="addBooking()">Rezervasyon kaydet</button>
+</div>
+<div class="card"><b>Rezervasyon listesi</b><div id="bookingList"></div></div>
+</section>
+
+<section id="finance">
+<h2>💰 Finans Yönetimi</h2>
+<div class="card">
+<label>İşlem türü</label>
+<select id="financeType">
+<option value="income">Gelir</option>
+<option value="expense">Gider</option>
+</select>
+<label>Açıklama</label>
+<input id="financeNote" placeholder="Örn: Yatak rezervasyonu">
+<label>Tutar (€)</label>
+<input id="financeAmount" type="number" min="0" step="0.01">
+<button class="action" onclick="addFinance()">İşlem kaydet</button>
+</div>
+<div class="card"><b>İşlem geçmişi</b><div id="financeList"></div></div>
+</section>
+
+<section id="tasks">
+<h2>📋 Günlük Görevler</h2>
+<div class="card">
+<label>Yeni görev</label>
+<input id="taskName" placeholder="Örn: Ortak alan temizliği">
+<button class="action" onclick="addTask()">Görev ekle</button>
+<div id="taskList"></div>
+</div>
+</section>
+
+</main>
+
+<footer>Hostel Assistant 1.0 · Hostel Center Budva</footer>
+
 <script>
-const defaults=[
-{id:"INFO",icon:"ℹ",desc:"Hostel tanıtımı",on:true,text:"Hello! 👋 Welcome to Hostel Center Budva!\\n\\nWe are located in the center of Budva, within walking distance of the Old Town and bus station. We offer comfortable shared dormitory beds, free Wi-Fi and a relaxing terrace.\\n\\nPlease tell us your check-in and check-out dates and how many guests you are. We’ll be happy to help! 😊"},
-{id:"PRICE",icon:"€",desc:"Yatak fiyatları",on:true,text:"Hello! Our bed prices depend on the season and availability. Please send us your check-in and check-out dates and the number of guests, and we’ll confirm the current price. 😊"},
-{id:"LOCATION",icon:"⌖",desc:"Adres ve harita",on:true,text:"📍 Hostel Center Budva\\nVojvođanska 17, Budva, Montenegro\\n\\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=Vojvodjanska+17+Budva+Montenegro"},
-{id:"TRANSFER",icon:"✈",desc:"Havalimanı transferi",on:true,text:"✈️ We can arrange a private airport transfer directly to the hostel for €60 (up to 3 guests). Please tell us your arrival airport, date, time and flight number. 😊"}
-];
-let rules;
-try{rules=JSON.parse(localStorage.getItem("ha_rules"))||defaults}catch(e){rules=defaults}
-function save(){localStorage.setItem("ha_rules",JSON.stringify(rules));render()}
-function render(){
- document.getElementById("activeCount").textContent=rules.filter(r=>r.on).length;
- document.getElementById("ruleList").innerHTML=rules.map((r,i)=>`<div class="card rule"><div class="rule-icon">${r.icon}</div><div class="rule-main"><b>${r.id}</b><small>${r.desc}</small></div><input class="switch" type="checkbox" ${r.on?"checked":""} aria-label="${r.id} açık" onchange="toggleRule(${i},this.checked)"></div>`).join("");
- document.getElementById("editList").innerHTML=rules.map((r,i)=>`<div class="card" style="margin-bottom:12px"><div class="rule"><div class="rule-icon">${r.icon}</div><div class="rule-main"><b>${r.id}</b><small>${r.desc}</small></div><span class="tag">${r.on?"Açık":"Kapalı"}</span></div><label>Otomatik yanıt metni (İngilizce)</label><textarea id="msg${i}">${escapeHtml(r.text)}</textarea><div class="rule-actions"><button onclick="saveText(${i})">Kaydet</button><button class="secondary" onclick="showPreview(${i})">Önizle</button></div><div id="prev${i}" style="display:none;margin-top:12px" class="preview"></div></div>`).join("");
+const getData = key => JSON.parse(localStorage.getItem(key)||"[]");
+const saveData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
+
+function show(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+refresh();
 }
-function escapeHtml(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
-function toggleRule(i,v){rules[i].on=v;save()}
-function saveText(i){rules[i].text=document.getElementById("msg"+i).value;save();alert("Şablon kaydedildi.")}
-function showPreview(i){let el=document.getElementById("prev"+i);el.textContent=document.getElementById("msg"+i).value;el.style.display="block"}
-function resetData(){if(confirm("Bütün mesaj şablonları varsayılana dönsün mü?")){rules=defaults.map(x=>({...x}));save()}}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById(b.dataset.view).classList.add("active")}));
-render();
+
+function euro(n){return "€"+Number(n||0).toFixed(2)}
+
+function refresh(){
+const bookings=getData("ha_bookings");
+const finance=getData("ha_finance");
+document.getElementById("totalBookings").textContent=bookings.length;
+const income=finance.filter(x=>x.type==="income").reduce((a,x)=>a+x.amount,0);
+const expense=finance.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
+document.getElementById("totalIncome").textContent=euro(income);
+document.getElementById("totalExpense").textContent=euro(expense);
+document.getElementById("balance").textContent=euro(income-expense);
+
+document.getElementById("bookingList").innerHTML=bookings.map((b,i)=>
+`<div class="item"><b>${escapeHTML(b.name)}</b><p>${b.in} → ${b.out}</p>${b.guests} kişi · ${euro(b.price)} <button class="delete" onclick="removeBooking(${i})">Sil</button></div>`
+).join("")||"Henüz rezervasyon yok.";
+
+document.getElementById("financeList").innerHTML=finance.map((f,i)=>
+`<div class="item">${f.type==="income"?"🟢":"🔴"} ${escapeHTML(f.note)} · ${euro(f.amount)} <button class="delete" onclick="removeFinance(${i})">Sil</button></div>`
+).join("")||"Henüz işlem yok.";
+
+document.getElementById("taskList").innerHTML=getData("ha_tasks").map((t,i)=>
+`<div class="item"><label><input type="checkbox" style="width:auto" ${t.done?"checked":""} onchange="toggleTask(${i})"> ${escapeHTML(t.name)}</label></div>`
+).join("")||"Henüz görev yok.";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function addBooking(){
+const name=document.getElementById("guestName").value.trim();
+const start=document.getElementById("checkin").value;
+const end=document.getElementById("checkout").value;
+const guests=Number(document.getElementById("guests").value);
+const price=Number(document.getElementById("bookingPrice").value);
+if(!name||!start||!end||end<=start||guests<1||price<0||document.getElementById("bookingPrice").value==="")return alert("Bilgileri kontrol et.");
+const data=getData("ha_bookings");
+data.push({name,in:start,out:end,guests,price});
+saveData("ha_bookings",data);
+document.getElementById("guestName").value="";
+document.getElementById("bookingPrice").value="";
+refresh();
+alert("Rezervasyon kaydedildi.");
+}
+
+function removeBooking(i){
+if(confirm("Rezervasyon silinsin mi?")){
+const d=getData("ha_bookings");d.splice(i,1);saveData("ha_bookings",d);refresh();
+}}
+
+function addFinance(){
+const note=document.getElementById("financeNote").value.trim();
+const amount=Number(document.getElementById("financeAmount").value);
+if(!note||!Number.isFinite(amount)||amount<=0)return alert("Bilgileri kontrol et.");
+const d=getData("ha_finance");
+d.push({type:document.getElementById("financeType").value,note,amount});
+saveData("ha_finance",d);
+document.getElementById("financeNote").value="";
+document.getElementById("financeAmount").value="";
+refresh();
+}
+
+function removeFinance(i){
+if(confirm("İşlem silinsin mi?")){
+const d=getData("ha_finance");d.splice(i,1);saveData("ha_finance",d);refresh();
+}}
+
+function addTask(){
+const name=document.getElementById("taskName").value.trim();
+if(!name)return;
+const d=getData("ha_tasks");d.push({name,done:false});saveData("ha_tasks",d);
+document.getElementById("taskName").value="";
+refresh();
+}
+
+function toggleTask(i){
+const d=getData("ha_tasks");d[i].done=!d[i].done;saveData("ha_tasks",d);refresh();
+}
+
+function reply(){
+const input=document.getElementById("guestMessage");
+const message=input.value.trim();
+if(!message)return;
+const chat=document.getElementById("chat");
+const q=message.toLowerCase();
+let answer="Thank you for your message! Please let us know if you need any further assistance.";
+
+if(q.includes("check-in")||q.includes("check in"))
+answer="Check-in starts at 13:00. We look forward to welcoming you!";
+else if(q.includes("check-out")||q.includes("check out"))
+answer="Check-out is between 10:00 and 11:00.";
+else if(q.includes("wifi")||q.includes("wi-fi"))
+answer="Yes! Free Wi-Fi is available throughout the hostel.";
+else if(q.includes("location")||q.includes("address"))
+answer="We are located at Vojvođanska 17, Budva, Montenegro.";
+else if(q.includes("price")||q.includes("cost"))
+answer="Our standard bed price starts from €20. Please tell us your dates for availability.";
+else if(q.includes("bus")||q.includes("station"))
+answer="The bus station is approximately 600 metres from our hostel.";
+else if(q.includes("thank"))
+answer="You're very welcome! See you soon!";
+
+chat.innerHTML+=`<div class="message mine">${escapeHTML(message)}</div><div class="message">${escapeHTML(answer)}</div>`;
+input.value="";
+chat.scrollTop=chat.scrollHeight;
+}
+
+refresh();
 </script>
 </body>
 </html>
